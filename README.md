@@ -1,118 +1,301 @@
-========================================================================
-                               TONECRAFT
-========================================================================
+# 🎭 ToneCraft
 
-An AI copy studio that compiles raw product briefs into platform-tailored,
-high-converting marketing copy.
+> **An AI-powered Tone Transformer built with Next.js 14 and the Gemini API that rewrites text into the perfect voice for any audience while preserving its original meaning.**
 
-------------------------------------------------------------------------
-1. TECH STACK
-------------------------------------------------------------------------
+ToneCraft is a modern AI writing assistant that transforms emails, social posts, product descriptions, messages, and other written content into different tones with a single click. Whether you need a professional email, a persuasive marketing message, or a casual social media caption, ToneCraft intelligently adapts your writing while preserving its original intent and context.
 
-* Framework: Next.js (App Router) + TypeScript
-* Styling: Tailwind CSS (Obsidian dark theme, high-contrast text, violet accents)
-* Motion: Framer Motion (dropdowns, accordions, active state transitions)
-* Icons: lucide-react
-* LLM Calls: Gemini API (@google/genai), dynamic model switching 
-  (gemini-2.5-flash & gemini-2.5-pro), JSON mode
-* Structured Output Validation: zod
-* Retry / Resilience: Exponential backoff + jitter (lib/retry.ts)
+---
 
-Gemini was chosen over OpenAI because its free tier is generous enough 
-to run this studio without a paid API key or required credit card.
+## ✨ Features
 
-------------------------------------------------------------------------
-2. ARCHITECTURE
-------------------------------------------------------------------------
+### 🎭 Intelligent Tone Transformation
 
-* lib/prompt.ts 
-  Master instruction compiler. Isolates raw user inputs into structured 
-  system templates before sending requests to the LLM.
+Rewrite any text into multiple writing styles while preserving its meaning.
 
-* lib/platformRules.ts 
-  Defines channel constraints, character limits, and voice guidance for 
-  LinkedIn, Instagram, Email, and Twitter/X.
+**Available tones include:**
 
-* lib/tones.ts 
-  Preset tone definitions mapped into selector options.
+- Professional
+- Friendly
+- Casual
+- Formal
+- Persuasive
+- Confident
+- Empathetic
+- Luxury
+- Minimal
+- Playful
+- Bold
+- Storytelling
+- Technical
+- Custom Tone
 
-* lib/schema.ts 
-  Zod schemas (GenerateRequestSchema & MarketingCopySchema) ensuring strict 
-  runtime validation for both incoming requests and model responses.
+---
 
-* lib/retry.ts 
-  Exponential backoff helper (withRetry) to handle transient rate limits 
-  and network retries gracefully.
+### 🌍 Platform-Aware Writing
 
-* app/api/generate/route.ts 
-  Backend endpoint. Validates payload schemas, executes dynamic Gemini model 
-  requests with system instructions, handles retry logic, and verifies 
-  JSON response shapes.
+Optimize your content for different communication channels.
 
-* components/Header.tsx 
-  Navigation bar with live engine status pulse, studio branding, and an 
-  in-navbar model switcher (gemini-2.5-flash / gemini-2.5-pro).
+Supported platforms include:
 
-* components/PlatformSelector.tsx 
-  Interactive target channel selector cards with active checkmarks and 
-  character cap badges.
+- LinkedIn
+- Instagram
+- Twitter / X
+- Email
 
-* components/ToneSelector.tsx 
-  Styled dropdown selector supporting preset tone options and instant custom 
-  input text fields.
+Each platform applies tailored formatting and character guidance.
 
-* components/SliderField.tsx 
-  Hyperparameter controls (Temperature & Top P) with monospace value badges 
-  and violet progress fills.
+---
 
-* components/ui/Button.tsx 
-  High-contrast tactile action button with top highlight borders, hover glow 
-  effects, and loading indicators.
+### ⚙️ AI Controls
 
-* components/OutputPanel.tsx 
-  Writing canvas displaying copy outputs, character count meters, visible 
-  error diagnostics, and clipboard actions.
+Fine-tune the generated output with adjustable model parameters.
 
-------------------------------------------------------------------------
-3. SETUP
-------------------------------------------------------------------------
+- Temperature
+- Top-P
+- Live parameter preview
 
-1. Install dependencies:
-   $ npm install
+---
 
-2. Configure environment variables:
-   $ cp .env.example .env.local
+### 🧠 Smart Prompt Engineering
 
-   Add your Gemini API key inside .env.local:
-   GEMINI_API_KEY=your_gemini_api_key_here
+ToneCraft uses a structured prompt pipeline to deliver:
 
-   (Obtain a free key at https://aistudio.google.com/apikey -- no billing required)
+- Consistent AI responses
+- Tone-aware rewriting
+- Platform-aware optimization
+- Reliable output quality
+- Support for custom writing styles
 
-3. Run development server:
-   $ npm run dev
+---
 
-4. Open http://localhost:3000 in your browser.
+### ✅ Reliable Output Validation
 
-------------------------------------------------------------------------
-4. DESIGN SYSTEM & UX NOTES
-------------------------------------------------------------------------
+Every AI response is validated using **Zod** before rendering, ensuring structured and predictable results.
 
-* Obsidian Dark Palette: Built on a deep canvas (#09090b) with elevated surface 
-  cards (#0c0c0e) and high-contrast border outlines (#27272a).
-* High-Contrast Typography: Pure white (#ffffff) headings and bright slate body 
-  text ensuring maximum legibility across screen sizes and light conditions.
-* Neon Accents: High-saturation violet (#7c3aed) reserved strictly for active 
-  selections, progress fills, and primary action buttons, alongside an emerald 
-  online status pulse.
-* Inspectable AI Prompting: Includes a collapsible system prompt drawer at the 
-  bottom of the configuration panel, allowing users to inspect compiled 
-  instructions before and during generation.
+---
 
-------------------------------------------------------------------------
-5. NOT YET BUILT
-------------------------------------------------------------------------
+### 🚀 Modern User Experience
 
-* Bulk Batching: CSV import -> batch generation pipeline -> polling interface 
-  for bulk asset creation.
-* Saved Preset Templates: Local storage caching for custom tone presets and 
-  brand personas.
+- Responsive design
+- Beautiful loading skeletons
+- Smooth Framer Motion animations
+- Copy to clipboard
+- Download generated text
+- One-click regeneration
+- Clean typography
+- Dark mode interface
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| AI Model | Gemini 2.5 Flash |
+| API | Gemini API (`@google/genai`) |
+| Validation | Zod |
+
+---
+
+## 📸 Screenshots
+
+> Below are some screenshots of the application.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a33f11d4-34b7-4ff4-8b8e-0b5175b87ede" alt="Mobile Home Screen" width="260"/>
+  <img src="https://github.com/user-attachments/assets/45c46ed6-7611-4416-aed9-8696b8b01a74" alt="Tone Selection Screen" width="260"/>
+  <img src="https://github.com/user-attachments/assets/ba45432e-affe-47f5-a24e-a9d62b103c03" alt="Generated Output Screen" width="260"/>
+</p>
+
+<br>
+
+---
+
+  <img src="https://github.com/user-attachments/assets/07ae3f84-d619-471c-9dca-030163127656" alt="Desktop View" width="900"/>
+  <img src="https://github.com/user-attachments/assets/ac1955c3-9fff-430d-b6d2-9fbcb5fe7f9e" alt="Desktop Output View" width="900"/>
+
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+Before running the project, make sure you have:
+
+- Node.js 18 or later
+- npm
+- A free Gemini API Key
+
+Get your API key from **Google AI Studio**.
+
+---
+
+## Installation
+
+Clone the repository.
+
+```bash
+git clone https://github.com/your-username/tonecraft.git
+
+cd tonecraft
+```
+
+Install dependencies.
+
+```bash
+npm install
+```
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file in the project root.
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+---
+
+## Running the Application
+
+Start the development server.
+
+```bash
+npm run dev
+```
+
+Visit:
+
+```
+http://localhost:3000
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+tonecraft
+│
+├── app
+│   ├── api
+│   │   └── generate
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components
+│   ├── Header.tsx
+│   ├── PlatformSelector.tsx
+│   ├── ToneSelector.tsx
+│   ├── SliderField.tsx
+│   ├── OutputPanel.tsx
+│   └── ui/
+│
+├── lib
+│   ├── prompt.ts
+│   ├── retry.ts
+│   ├── schema.ts
+│   ├── tones.ts
+│   ├── platformRules.ts
+│   └── utils.ts
+│
+├── public
+├── .env.example
+└── README.md
+```
+
+---
+
+## 📜 Available Scripts
+
+| Command | Description |
+|----------|-------------|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the application for production |
+| `npm run start` | Runs the production build |
+| `npm run lint` | Runs ESLint checks |
+
+---
+
+## 💡 Why ToneCraft?
+
+Most AI writing tools focus on generating entirely new content.
+
+ToneCraft takes a different approach by focusing on **rewriting instead of generating**. It intelligently transforms existing text into different communication styles while preserving the original meaning, making it ideal for professionals, marketers, creators, students, and businesses.
+
+Perfect for:
+
+- Professional emails
+- LinkedIn posts
+- Instagram captions
+- Marketing copy
+- Customer support replies
+- Business communication
+- Product descriptions
+- Social media content
+
+---
+
+## 🛣 Roadmap
+
+- [ ] Save generation history
+- [ ] Export as PDF
+- [ ] Export as Markdown
+- [ ] Prompt templates
+- [ ] Bulk transformations
+- [ ] Additional platform presets
+- [ ] More tone presets
+- [ ] Multi-language support
+
+---
+
+## 🤝 Contributing
+
+Contributions, feature requests, and bug reports are welcome.
+
+If you'd like to contribute:
+
+1. Fork the repository.
+2. Create a new branch.
+
+```bash
+git checkout -b feature/new-feature
+```
+
+3. Commit your changes.
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push your branch.
+
+```bash
+git push origin feature/new-feature
+```
+
+5. Open a Pull Request.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the **LICENSE** file for more information.
+
+---
+
+## ⭐ Support
+
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+Your support helps others discover the project and motivates future improvements.
