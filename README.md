@@ -140,8 +140,7 @@ Get your API key from **Google AI Studio**.
 Clone the repository.
 
 ```bash
-git clone https://github.com/your-username/tonecraft.git
-
+git clone https://github.com/Canzah-fatima/ToneCraft
 cd tonecraft
 ```
 
